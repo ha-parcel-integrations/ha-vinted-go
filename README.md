@@ -46,6 +46,7 @@ A custom Home Assistant integration for your [Vinted Go](https://vintedgo.com) (
 
 - A Vinted Go account (the app's e-mail login — no password needed). If you buy or sell on Vinted in the Netherlands, Belgium, France, Spain or Portugal, your parcels are handled by Vinted Go.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -60,6 +61,7 @@ Or click the button below to open it directly in the Marketplace:
 ### Manual
 
 Copy `custom_components/vinted_go` into your `config/custom_components/` folder and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
