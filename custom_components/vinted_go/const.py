@@ -123,9 +123,7 @@ DEFAULT_DELIVERED_FILTER_AMOUNT = 7
 # shipment payload carries no ETA at all (see CAPABILITIES above — no
 # "delivery_window"), so the "1h
 # before planned_from" lookahead never has a value to compare against — an
-# out_for_delivery parcel always jumps straight to the hot tier here, the
-# same "planned_from always None" shape ha-quickpac/ha-sameday/ha-sunyou/
-# ha-ppl-cz hit on their own conversions.
+# out_for_delivery parcel always jumps straight to the hot tier here.
 #
 # Quiet window: no polling between these local hours except the two anchors
 # below, for overnight / end-of-day catch-up.

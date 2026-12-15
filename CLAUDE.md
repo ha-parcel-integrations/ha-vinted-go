@@ -55,7 +55,7 @@ and `history`.
 
 Vinted Go is the rebranded **Homerr** — a PUDO carrier (parcels collected from a
 service point). **Not** the Vinted *marketplace* API (a different backend). An
-account integration (like InPost/PostNL): the user logs in once, the coordinator
+account integration: the user logs in once, the coordinator
 auto-imports every parcel (received and sent).
 
 - **Token handling (do not weaken).** Only the `refresh_token` is persisted; the
@@ -133,8 +133,7 @@ don't add the option back.
 *Dynamic polling* — **Vinted Go's shipment payload carries no ETA at all** (see
 "No ETA" above), so `planned_from` is always `None`: every `out_for_delivery`
 parcel takes the "no `planned_from`" branch straight to the hot tier, and the
-1h-lookahead branch is architecturally unreachable from real data — the same
-situation `ha-quickpac`/`ha-sameday`/`ha-sunyou`/`ha-ppl-cz` hit. Its tests
+1h-lookahead branch is architecturally unreachable from real data. Its tests
 therefore exercise that branch with hand-built dicts / a patched tier helper
 rather than an invented ETA payload. The tier is surfaced in diagnostics under
 `"polling"` (`current_tier_minutes`, `update_interval_seconds`), recomputed at
