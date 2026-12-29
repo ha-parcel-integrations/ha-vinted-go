@@ -1,7 +1,7 @@
 # Working in this repository
 
 Home Assistant custom integration for **Vinted Go** parcel tracking. Distributed
-via HACS; not part of HA core. One carrier in the
+via the Marketplace; not part of HA core. One carrier in the
 [ha-parcel-integrations](https://github.com/ha-parcel-integrations) suite,
 **generated from ha-carrier-template** — everything outside *Carrier-specific
 notes* is suite-wide; when in doubt check the template or a sibling repo.
