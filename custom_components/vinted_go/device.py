@@ -11,7 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 
-from .const import CONF_EMAIL, DOMAIN
+from .const import DOMAIN
 
 CONFIGURATION_URL = "https://vintedgo.com"
 
@@ -19,12 +19,14 @@ ATTRIBUTION = "Data provided by Vinted Go"
 
 
 def build_device_info(entry: ConfigEntry) -> DeviceInfo:
-    """Return the DeviceInfo shared by every entity of this account."""
-    email = entry.data.get(CONF_EMAIL)
-    name = f"Vinted Go ({email})" if email else "Vinted Go"
+    """Return the DeviceInfo shared by every entity of this account.
+
+    The account is left out of the name: every Home Assistant user can read
+    it in friendly names and entity ids, not just admins.
+    """
     return DeviceInfo(
         identifiers={(DOMAIN, entry.entry_id)},
-        name=name,
+        name="Vinted Go account",
         manufacturer="Vinted Go",
         entry_type=DeviceEntryType.SERVICE,
         configuration_url=CONFIGURATION_URL,

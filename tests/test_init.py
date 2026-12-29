@@ -52,7 +52,7 @@ async def test_setup_and_unload(hass):
         await hass.async_block_till_done()
         assert entry.state is ConfigEntryState.LOADED
         # summary + diagnostic sensors exist
-        assert hass.states.get("sensor.vinted_go_a_b_c_incoming_parcels") is not None
+        assert hass.states.get("sensor.vinted_go_account_incoming_parcels") is not None
         assert await hass.config_entries.async_unload(entry.entry_id)
         assert entry.state is ConfigEntryState.NOT_LOADED
 
@@ -106,14 +106,14 @@ async def test_per_parcel_sensors_spawn_and_removed(hass):
     with _patch(client):
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
-        assert hass.states.get("sensor.vinted_go_a_b_c_parcel_vgs_a") is not None
+        assert hass.states.get("sensor.vinted_go_account_parcel_vgs_a") is not None
 
         # The parcel leaves the account -> its per-parcel sensor is removed.
         client.async_get_shipments.return_value = []
         coordinator = entry.runtime_data.coordinator
         await coordinator.async_refresh()
         await hass.async_block_till_done()
-        assert hass.states.get("sensor.vinted_go_a_b_c_parcel_vgs_a") is None
+        assert hass.states.get("sensor.vinted_go_account_parcel_vgs_a") is None
 
         # A new parcel arrives -> a per-parcel sensor is spawned.
         client.async_get_shipments.return_value = [
@@ -121,7 +121,7 @@ async def test_per_parcel_sensors_spawn_and_removed(hass):
         ]
         await coordinator.async_refresh()
         await hass.async_block_till_done()
-        assert hass.states.get("sensor.vinted_go_a_b_c_parcel_vgs_b") is not None
+        assert hass.states.get("sensor.vinted_go_account_parcel_vgs_b") is not None
 
 
 async def test_remove_revokes_session(hass):
