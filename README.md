@@ -76,7 +76,7 @@ Or set it up by hand: add the integration via **Settings → Devices & Services 
 
 That's it — no password. Your parcels are imported automatically and refreshed on a schedule. The session renews itself silently; you only log in again if it asks you to (a rare **reauth** prompt).
 
-You can add more than one Vinted Go account — repeat the steps with another e-mail address. Each account gets its own device, named **`Vinted Go (<your-email>)`**, and its own sensors. Adding the same account twice is refused.
+You can add more than one Vinted Go account — repeat the steps with another e-mail address. Each account gets its own device, named **`Vinted Go account`**, and its own sensors. Adding the same account twice is refused.
 
 ## Options
 
@@ -121,16 +121,16 @@ Standard HA removal applies: **Settings → Devices & Services → Vinted Go →
 
 | Entity | Description |
 |---|---|
-| `sensor.vinted_go_<email>_incoming_parcels` | Active parcels you're receiving; full list under the `parcels` attribute |
-| `sensor.vinted_go_<email>_en_route_to_pickup_point` | Incoming parcels on their way to a pickup point that have not arrived yet |
-| `sensor.vinted_go_<email>_awaiting_pickup` | Incoming parcels that are ready to collect at a pickup point |
-| `sensor.vinted_go_<email>_outgoing_parcels` | Active parcels you sent |
-| `sensor.vinted_go_<email>_delivered_parcels` | Recently received parcels (see the retention option) |
-| `sensor.vinted_go_<email>_delivered_outgoing_parcels` | Recently delivered parcels you sent |
-| `sensor.vinted_go_<email>_parcel_<code>` | One per active parcel (either direction); state is the canonical status, attributes carry the full normalised parcel |
-| `sensor.vinted_go_<email>_last_successful_update` | Diagnostic: when Vinted Go was last polled successfully |
+| `sensor.vinted_go_account_incoming_parcels` | Active parcels you're receiving; full list under the `parcels` attribute |
+| `sensor.vinted_go_account_en_route_to_pickup_point` | Incoming parcels on their way to a pickup point that have not arrived yet |
+| `sensor.vinted_go_account_awaiting_pickup` | Incoming parcels that are ready to collect at a pickup point |
+| `sensor.vinted_go_account_outgoing_parcels` | Active parcels you sent |
+| `sensor.vinted_go_account_delivered_parcels` | Recently received parcels (see the retention option) |
+| `sensor.vinted_go_account_delivered_outgoing_parcels` | Recently delivered parcels you sent |
+| `sensor.vinted_go_account_parcel_<code>` | One per active parcel (either direction); state is the canonical status, attributes carry the full normalised parcel |
+| `sensor.vinted_go_account_last_successful_update` | Diagnostic: when Vinted Go was last polled successfully |
 
-A delivered parcel moves from its per-parcel sensor to the matching delivered sensor automatically.
+A delivered parcel moves from its per-parcel sensor to the matching delivered sensor automatically. With several accounts, rename the devices to tell them apart. Entities created before 2.0.1 keep their old entity IDs.
 
 A parcel Vinted Go closes without delivering it (disposed, lost, cancelled) disappears from the sensors once the `problem` status-changed event has fired.
 
