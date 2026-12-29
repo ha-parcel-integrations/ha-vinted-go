@@ -64,7 +64,7 @@ NEW_ISSUE_URL = (
 # full status universe (the snake_case form of each camelCase label key) and are
 # best-effort until a real parcel in that state is seen — an unmapped ``group``
 # surfaces as ``unknown`` plus a one-shot warning, which is how the map is
-# corrected. See the carrier notes in CLAUDE.md.
+# corrected. See the carrier notes in AGENTS.md.
 _STATUS_MAP: dict[str, ParcelStatus] = {
     # announced / label created
     "created": ParcelStatus.REGISTERED,  # ✓

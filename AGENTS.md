@@ -28,7 +28,7 @@ mapping and the status vocabulary. Do not duplicate them here.
 
 **Structure, options flow, dynamic polling and module layout are suite-wide**
 and identical in every carrier — the authoritative spec is
-[`ha-carrier-template/scaffold/CLAUDE.md`](https://github.com/ha-parcel-integrations/ha-carrier-template/blob/main/scaffold/CLAUDE.md).
+[`ha-carrier-template/scaffold/AGENTS.md`](https://github.com/ha-parcel-integrations/ha-carrier-template/blob/main/scaffold/AGENTS.md).
 Where this repo diverges from it, that is recorded below under
 *Divergences from the scaffold*.
 
